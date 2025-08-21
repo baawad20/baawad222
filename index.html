@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لمسة فن | منصة تصميم إبداعي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- إضافة مكتبة EmailJS -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap');
+        
+        * {
+            font-family: 'Tajawal', sans-serif;
+            transition: all 0.3s ease;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background-color: #f49f35;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+            left: 0;
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(118, 0, 86, 0.1);
+        }
+        
+        .portfolio-item {
+            transition: all 0.3s ease;
+        }
+        
+        .portfolio-item:hover {
+            transform: scale(1.03);
+        }
+        
+        /* Focus styles for better accessibility */
+        button:focus, a:focus, input:focus {
+            outline: 2px solid #f49f35;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Logo with touch -->
+            <div class="flex items-center">
+                <div class="w-16 h-16 bg-purple-100 rounded-lg flex items-center justify-center">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7e41c09f-0f14-4718-b20e-c7970db20b58.png" alt="شعار لمسة فن - يتكون من حرف اللام مزخرف باللون البنفسجي مع تفاصيل ذهبية" />
+                </div>
+                <h1 class="text-2xl font-bold mr-3" style="color: #760056;">لـــمسة <span style="color: #f49f35;">فــن</span></h1>
+            </div>
+            
+            <!-- Mobile menu button -->
+            <button id="mobile-menu-button" class="md:hidden focus:outline-none" aria-label="فتح القائمة">
+                <svg class="w-8 h-8" style="color: #760056;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+            
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex space-x-1 space-x-reverse items-center">
+                <a href="#home" class="nav-link px-4 py-2 text-gray-700 hover:text-purple-900 font-medium">الرئيسية</a>
+                <div class="dropdown relative">
+                    <button class="nav-link px-4 py-2 text-gray-700 hover:text-purple-900 font-medium flex items-center focus:outline-none">
+                        الخدمات <i class="fas fa-chevron-down mr-1 text-sm"></i>
+                    </button>
+                    <div class="dropdown-menu absolute right-0 mt-2 w-56 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 hidden">
+                        <div class="py-1">
+                            <a href="#services" class="block px-4 py-2 text-gray-700 hover:bg-purple-50 hover:text-purple-900">تصميم الشعارات</a>
+                            <a href="#services" class="block px-4 py-2 text-gray-700 hover:bg-purple-50 hover:text-purple-900">تصميم سوشيال ميديا</a>
+                            <a href="#services" class="block px-4 py-2 text-gray-700 hover:bg-purple-50 hover:text-purple-900">تصميم كروت الأعمال</a>
+                            <a href="#services" class="block px-4 py-2 text-gray-700 hover:bg-purple-50 hover:text-purple-900">تصميم رول أب</a>
+                        </div>
+                    </div>
+                </div>
+                <a href="#portfolio" class="nav-link px-4 py-2 text-gray-700 hover:text-purple-900 font-medium">الأعمال</a>
+                <a href="#about" class="nav-link px-4 py-2 text-gray-700 hover:text-purple-900 font-medium">عنا</a>
+                <a href="#contact" class="nav-link px-4 py-2 text-gray-700 hover:text-purple-900 font-medium">اطلب الخدمة</a>
+            </nav>
+            
+            <!-- Mobile Navigation -->
+            <div id="mobile-menu" class="md:hidden hidden absolute top-16 left-0 right-0 bg-white shadow-lg z-50">
+                <div class="container mx-auto px-4 py-2">
+                    <a href="#home" class="block px-3 py-3 text-gray-700 border-b border-gray-100 hover:text-purple-900 hover:bg-purple-50 font-medium">الرئيسية</a>
+                    <div x-data="{ open: false }">
+                        <button @click="open = !open" class="w-full flex justify-between items-center px-3 py-3 text-gray-700 border-b border-gray-100 hover:text-purple-900 hover:bg-purple-50 font-medium focus:outline-none">
+                            <span>الخدمات</span>
+                            <i class="fas fa-chevron-down text-sm transform transition-transform duration-300" :class="{'rotate-180': open}"></i>
+                        </button>
+                        <div x-show="open" class="bg-purple-50">
+                            <a href="#services" class="block px-6 py-2 text-gray-700 hover:bg-purple-100">تصميم الشعارات</a>
+                            <a href="#services" class="block px-6 py-2 text-gray-700 hover:bg-purple-100">تصميم سوشيال ميديا</a>
+                            <a href="#services" class="block px-6 py-2 text-gray-700 hover:bg-purple-100">تصميم كروت الأعمال</a>
+                            <a href="#services" class="block px-6 py-2 text-gray-700 hover:bg-purple-100">تصميم رول أب</a>
+                        </div>
+                    </div>
+                    <a href="#portfolio" class="block px-3 py-3 text-gray-700 border-b border-gray-100 hover:text-purple-900 hover:bg-purple-50 font-medium">الأعمال</a>
+                    <a href="#about" class="block px-3 py-3 text-gray-700 border-b border-gray-100 hover:text-purple-900 hover:bg-purple-50 font-medium">عنا</a>
+                    <a href="#contact" class="block px-3 py-3 text-gray-700 border-b border-gray-100 hover:text-purple-900 hover:bg-purple-50 font-medium">اطلب الخدمة</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="bg-gradient-to-r from-purple-50 to-yellow-50 py-20">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 leading-tight" style="color: #760056;">
+                    إبداعٌ <span style="color: #f49f35;">يُعبّر</span> عن هويتك
+                </h2>
+                <p class="text-lg text-gray-700 mb-8">
+                    استوديو "لمسة فن" يقدم حلول تصميم مبتكرة تلبي جميع احتياجاتك الإبداعية. نقدم خدمات احترافية تساعدك في بناء هوية مميزة لعرض خدماتك ومنتجاتك.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#contact" class="px-8 py-3 bg-purple-800 text-white rounded-lg font-medium hover:bg-purple-900 focus:bg-purple-900 focus:ring-2 focus:ring-purple-800 focus:ring-opacity-50">اطلب الخدمة</a>
+                    <a href="#portfolio" class="px-8 py-3 bg-white text-purple-800 border border-purple-800 rounded-lg font-medium hover:bg-purple-50 focus:bg-purple-50 focus:ring-2 focus:ring-purple-800 focus:ring-opacity-50">أعمالنا</a>
+                </div>
+            </div>
+            <div class="md:w-1/2">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/cd87d520-c75d-4c3a-85b1-7e85b1bfcd43.png" alt="فنان يعمل على لوحة تصميم رقمية باستخدام قلم ضوئي على جهاز أبل، مع شاشة تعرض تصاميم إبداعية متعددة" class="rounded-lg shadow-xl" />
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4" style="color: #760056;">خدماتـ<span style="color: #f49f35;">نــا</span></h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    نقدم مجموعة متكاملة من خدمات التصميم الاحترافية التي تواكب أحدث التوجهات العالمية في المجال.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card bg-white rounded-xl shadow-md overflow-hidden p-6 hover:shadow-lg">
+                    <div class="w-16 h-16 mb-4 rounded-lg flex items-center justify-center" style="background-color: #f5e3ff;">
+                        <i class="fas fa-paint-brush text-2xl" style="color: #760056;"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3" style="color: #760056;">تصميم الشعارات</h3>
+                    <p class="text-gray-600 mb-4">
+                        تصميم شعار مميز يعكس هوية علامتك التجارية ويتمتع بالقوة والتميز.
+                    </p>
+                    <a href="#contact" class="text-purple-700 font-medium hover:text-purple-900 focus:underline focus:text-purple-900">اطلب الآن</a>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="service-card bg-white rounded-xl shadow-md overflow-hidden p-6 hover:shadow-lg">
+                    <div class="w-16 h-16 mb-4 rounded-lg flex items-center justify-center" style="background-color: #f5e3ff;">
+                        <i class="fas fa-hashtag text-2xl" style="color: #760056;"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3" style="color: #760056;">تصميم سوشيال ميديا</h3>
+                    <p class="text-gray-600 mb-4">
+                        تصميم محتوى جذاب لمواقع التواصل الاجتماعي يعزز تواجدك الرقمي.
+                    </p>
+                    <a href="#contact" class="text-purple-700 font-medium hover:text-purple-900 focus:underline focus:text-purple-900">اطلب الآن</a>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="service-card bg-white rounded-xl shadow-md overflow-hidden p-6 hover:shadow-lg">
+                    <div class="w-16 h-16 mb-4 rounded-lg flex items-center justify-center" style="background-color: #f5e3ff;">
+                        <i class="fas fa-id-card text-2xl" style="color: #760056;"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3" style="color: #760056;">تصميم كروت الأعمال</h3>
+                    <p class="text-gray-600 mb-4">
+                        بطاقات عمل احترافية تترك انطباعاً قوياً عن عملك وخدماتك.
+                    </p>
+                    <a href="#contact" class="text-purple-700 font-medium hover:text-purple-900 focus:underline focus:text-purple-900">اطلب الآن</a>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="service-card bg-white rounded-xl shadow-md overflow-hidden p-6 hover:shadow-lg">
+                    <div class="w-16 h-16 mb-4 rounded-lg flex items-center justify-center" style="background-color: #f5e3ff;">
+                        <i class="fas fa-scroll text-2xl" style="color: #760056;"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3" style="color: #760056;">تصميم رول أب</h3>
+                    <p class="text-gray-600 mb-4">
+                        تصميم راقٍ ومثير للانتباه لاستاندات العرض الخاصة بمناسباتك.
+                    </p>
+                    <a href="#contact" class="text-purple-700 font-medium hover:text-purple-900 focus:underline focus:text-purple-900">اطلب الآن</a>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button id="show-more-services" class="px-6 py-2 border-2 border-purple-700 text-purple-700 rounded-lg font-medium hover:bg-purple-700 hover:text-white focus:bg-purple-700 focus:text-white focus:ring-2 focus:ring-purple-600">
+                    عرض المزيد من الخدمات
+                </button>
+            </div>
+            
+            <div id="more-services" class="hidden mt-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Service 5 -->
+                    <div class="service-card bg-white rounded-xl shadow-md overflow-hidden p-6 hover:shadow-lg">
+                        <div class="w-16 h-16 mb-4 rounded-lg flex items-center justify-center" style="background-color: #f5e3ff;">
+                            <i class="fas fa-book-open text-2xl" style="color: #760056;"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3" style="color: #760056;">تصميم بروشورات</h3>
+                        <p class="text-gray-600 mb-4">
+                            كتيبات إعلانية ذات تصاميم جذابة تعكس جودة منتجاتك وخدماتك.
+                        </p>
+                        <a href="#contact" class="text-purple-700 font-medium hover:text-purple-900 focus:underline focus:text-purple-900">اطلب الآن</a>
+                    </div>
+                    
+                    <!-- Service 6 -->
+                    <div class="service-card bg-white rounded-xl shadow-md overflow-hidden p-6 hover:shadow-lg">
+                        <div class="w-16 h-16 mb-4 rounded-lg flex items-center justify-center" style="background-color: #f5e3ff;">
+                            <i class="fas fa-award text-2xl" style="color: #760056;"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3" style="color: #760056;">تصميم شهادات شكر</h3>
+                        <p class="text-gray-600 mb-4">
+                            شهادات تقدير مميزة تكرم بها فريقك أو عملائك المتميزين.
+                        </p>
+                        <a href="#contact" class="text-purple-700 font-medium hover:text-purple-900 focus:underline focus:text-purple-900">اطلب الآن</a>
+                    </div>
+                    
+                    <!-- Service 7 -->
+                    <div class="service-card bg-white rounded-xl shadow-md overflow-hidden p-6 hover:shadow-lg">
+                        <div class="w-16 h-16 mb-4 rounded-lg flex items-center justify-center" style="background-color: #f5e3ff;">
+                            <i class="fas fa-file-invoice text-2xl" style="color: #760056;"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3" style="color: #760056;">تصميم فواتير</h3>
+                        <p class="text-gray-600 mb-4">
+                            نماذج فواتير احترافية لمختلف أنواع الأعمال بمظهر احترافي.
+                        </p>
+                        <a href="#contact" class="text-purple-700 font-medium hover:text-purple-900 focus:underline focus:text-purple-900">اطلب الآن</a>
+                    </div>
+                    
+                    <!-- Service 8 -->
+                    <div class="service-card bg-white rounded-xl shadow-md overflow-hidden p-6 hover:shadow-lg">
+                        <div class="w-16 h-16 mb-4 rounded-lg flex items-center justify-center" style="background-color: #f5e3ff;">
+                            <i class="fas fa-globe text-2xl" style="color: #760056;"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3" style="color: #760056;">تصميم مواقع</h3>
+                        <p class="text-gray-600 mb-4">
+                            تصميم مواقع ويب متجاوبة وجذابة توفر تجربة مستخدم استثنائية.
+                        </p>
+                        <a href="#contact" class="text-purple-700 font-medium hover:text-purple-900 focus:underline focus:text-purple-900">اطلب الآن</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4" style="color: #760056;">أعـ<span style="color: #f49f35;">مــالـنـــا</span></h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    تصفح مجموعة من أعمالنا المميزة التي نفخر بتقديمها لعملائنا الكرام.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Work 1 -->
+                <div class="portfolio-item bg-white rounded-lg overflow-hidden shadow-md">
+                    <div class="relative overflow-hidden">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/4ba2c47f-d0f6-4970-83d1-d399447b2486.png" alt="تصميم شعار لشركة قهوة سعودية بمزيج من الأشكال العربية الحديثة واللون الذهبي مع البن" class="w-full h-64 object-cover" />
+                        <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
+                            <a href="#" class="bg-purple-700 text-white px-4 py-2 rounded-lg hover:bg-purple-800 focus:bg-purple-800 focus:ring-2 focus:ring-purple-600">عرض التفاصيل</a>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold mb-2" style="color: #760056;">تصميم شعار روستو</h3>
+                        <p class="text-gray-600">تصميم شعار لمقهى متخصص في القهوة المختصة بمزيج من الأشكال العربية الحديثة.</p>
+                    </div>
+                </div>
+                
+                <!-- Work 2 -->
+                <div class="portfolio-item bg-white rounded-lg overflow-hidden shadow-md">
+                    <div class="relative overflow-hidden">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ef5b739c-0519-48c5-8508-b648d60f9d0f.png" alt="تصميم منشورات سوشيال ميديا لمطعم تراثي يواجه الصحراء مع ألوان ترابية وزخارف عربية" class="w-full h-64 object-cover" />
+                        <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
+                            <a href="#" class="bg-purple-700 text-white px-4 py-2 rounded-lg hover:bg-purple-800 focus:bg-purple-800 focus:ring-2 focus:ring-purple-600">عرض التفاصيل</a>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold mb-2" style="color: #760056;">حملة السدو في المطعم</h3>
+                        <p class="text-gray-600">تصميم سلسلة منشورات لحملة تراثية لمطعم متخصص في المأكولات السدو.</p>
+                    </div>
+                </div>
+                
+                <!-- Work 3 -->
+                <div class="portfolio-item bg-white rounded-lg overflow-hidden shadow-md">
+                    <div class="relative overflow-hidden">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3c983207-eaad-4faf-9dd9-148a1cd7f690.png" alt="تصميم كتيب لفندق فاخر مع صور متلألئة وورق مجلد بجودة عالية مع لمسات ذهبية" class="w-full h-64 object-cover" />
+                        <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
+                            <a href="#" class="bg-purple-700 text-white px-4 py-2 rounded-lg hover:bg-purple-800 focus:bg-purple-800 focus:ring-2 focus:ring-purple-600">عرض التفاصيل</a>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold mb-2" style="color: #760056;">بروشور فندق الضيافة</h3>
+                        <p class="text-gray-600">تصميم بروشور فاخر لفندق خمس نجوم يعكس الفخامة والأناقة التي يقدمها الفندق.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="additional-portfolio-items" class="hidden mt-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Work 4 -->
+                    <div class="portfolio-item bg-white rounded-lg overflow-hidden shadow-md">
+                        <div class="relative overflow-hidden">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/807473f6-2417-4ae8-91e8-9ca18c72128c.png" alt="تصميم لوحة رول أب لمؤتمر تكنولوجيا يعرض مستقبل التقنية مع ألوان غامقة وخطوط متوهجة" class="w-full h-64 object-cover" />
+                            <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
+                                <a href="#" class="bg-purple-700 text-white px-4 py-2 rounded-lg hover:bg-purple-800 focus:bg-purple-800 focus:ring-2 focus:ring-purple-600">عرض التفاصيل</a>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold mb-2" style="color: #760056;">رول أب مؤتمر المستقبل</h3>
+                            <p class="text-gray-600">تصميم رول أب لمؤتمر تقني خاص بالذكاء الاصطناعي وتأثيره على مستقبل الصناعات.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Work 5 -->
+                    <div class="portfolio-item bg-white rounded-lg overflow-hidden shadow-md">
+                        <div class="relative overflow-hidden">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f10dde5c-c709-4cab-943c-83a605089d24.png" alt="تصميم شهادة شكر وتقدير مع إطار زخرفي ذهبي وخط عربي جميل على خلفية عاجية" class="w-full h-64 object-cover" />
+                            <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
+                                <a href="#" class="bg-purple-700 text-white px-4 py-2 rounded-lg hover:bg-purple-800 focus:bg-purple-800 focus:ring-2 focus:ring-purple-600">عرض التفاصيل</a>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold mb-2" style="color: #760056;">شهادات مؤتمر التعليم</h3>
+                            <p class="text-gray-600">تصميم شهادات تقدير لمشاركين في مؤتمر التعليم الإلكتروني والتحول الرقمي.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Work 6 -->
+                    <div class="portfolio-item bg-white rounded-lg overflow-hidden shadow-md">
+                        <div class="relative overflow-hidden">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c9cb3081-a6b9-48ed-9853-f3dfe6f63aa6.png" alt="تصميم موقع إلكتروني لشركة عقارية مع معرض صور ثلاثي الأبعاد وخريطة تفاعلية" class="w-full h-64 object-cover" />
+                            <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
+                                <a href="#" class="bg-purple-700 text-white px-4 py-2 rounded-lg hover:bg-purple-800 focus:bg-purple-800 focus:ring-2 focus:ring-purple-600">عرض التفاصيل</a>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-xl font-bold mb-2" style="color: #760056;">موقع مجموعة عقارية</h3>
+                            <p class="text-gray-600">تصميم وتطوير موقع إلكتروني متكامل لمجموعة عقارية تعرض مشاريعها الفاخرة.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button id="show-more-portfolio" class="px-6 py-2 border-2 border-purple-700 text-purple-700 rounded-lg font-medium hover:bg-purple-700 hover:text-white focus:bg-purple-700 focus:text-white focus:ring-2 focus:ring-purple-600">
+                    عرض المزيد من الأعمال
+                </button>
+                <button id="hide-more-portfolio" class="hidden px-6 py-2 border-2 border-purple-700 text-purple-700 rounded-lg font-medium hover:bg-purple-700 hover:text-white focus:bg-purple-700 focus:text-white focus:ring-2 focus:ring-purple-600">
+                    عرض أعمال أقل
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8a130cde-dad4-4a06-a07a-a8f623bf1871.png" alt="فريق لمسة فن يجلس في استوديو تصميم مضاء جيداً مع شاشات عرض ومعدات تصميم حديثة" class="rounded-lg shadow-xl" />
+                </div>
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6" style="color: #760056;">مـ<span style="color: #f49f35;">ـن نـحـن؟</span></h2>
+                    <p class="text-lg text-gray-600 mb-6">
+                        استوديو "لمسة فن" هو بيئة إبداعية متخصصة في تقديم حلول التصميم بمختلف أنواعها. تأسس عام 2018 بمجموعة من المصممين الموهوبين الذين يجمعون بين الإبداع والخبرة التقنية.
+                    </p>
+                    <p class="text-lg text-gray-600 mb-6">
+                        نؤمن بأن التصميم الجيد هو الذي يروي قصة العلامة التجارية بصراحة وجمال، ويعكس قيمها برقي واحترافية. لذلك نعمل دائماً على فهم احتياجات عملائنا بعمق قبل البدء بأي مشروع.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="flex items-center">
+                            <div class="w-14 h-14 rounded-full bg-purple-100 flex items-center justify-center mr-4">
+                                <i class="fas fa-medal text-xl" style="color: #f49f35;"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold" style="color: #760056;">جودة عالية</h3>
+                                <p class="text-gray-600">تصاميمنا تلبي أعلى معايير الجودة</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-14 h-14 rounded-full bg-purple-100 flex items-center justify-center mr-4">
+                                <i class="fas fa-lightbulb text-xl" style="color: #f49f35;"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold" style="color: #760056;">إبداع متفرد</h3>
+                                <p class="text-gray-600">أفكار إبداعية تبرز هوية عملك</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-purple-900 text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">اطـلـب خـدمـتـك</h2>
+                <p class="text-lg opacity-80 max-w-2xl mx-auto">
+                    اطلب استشارة مجانية مع فريقنا لتناقش مشروعك وتتلقى عرضاً مفصلاً.
+                </p>
+            </div>
+            
+            <div class="flex flex-col lg:flex-row gap-12">
+                <div class="lg:w-1/2">
+                    <form id="contact-form" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block mb-2 font-medium">الاسم بالكامل</label>
+                                <input type="text" id="name" name="from_name" required class="w-full px-4 py-3 rounded-lg bg-purple-800 border border-purple-700 focus:border-purple-500 focus:bg-purple-700 focus:outline-none" placeholder="أدخل اسمك" />
+                            </div>
+                            <div>
+                                <label for="email" class="block mb-2 font-medium">البريد الإلكتروني</label>
+                                <input type="email" id="email" name="from_email" required class="w-full px-4 py-3 rounded-lg bg-purple-800 border border-purple-700 focus:border-purple-500 focus:bg-purple-700 focus:outline-none" placeholder="أدخل بريدك الإلكتروني" />
+                            </div>
+                        </div>
+                        <div>
+                            <label for="service" class="block mb-2 font-medium">نوع الخدمة</label>
+                            <select id="service" name="service_type" required class="w-full px-4 py-3 rounded-lg bg-purple-800 border border-purple-700 focus:border-purple-500 focus:bg-purple-700 focus:outline-none">
+                                <option value="">اختر الخدمة المطلوبة</option>
+                                <option value="تصميم شعار">تصميم شعار</option>
+                                <option value="تصميم سوشيال ميديا">تصميم سوشيال ميديا</option>
+                                <option value="تصميم كروت أعمال">تصميم كروت أعمال</option>
+                                <option value="تصميم رول أب">تصميم رول أب</option>
+                                <option value="تصميم بروشورات">تصميم بروشورات</option>
+                                <option value="تصميم شهادات">تصميم شهادات</option>
+                                <option value="تصميم فواتير">تصميم فواتير</option>
+                                <option value="تصميم مواقع">تصميم مواقع</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="message" class="block mb-2 font-medium">تفاصيل المشروع</label>
+                            <textarea id="message" name="message_details" rows="4" required class="w-full px-4 py-3 rounded-lg bg-purple-800 border border-purple-700 focus:border-purple-500 focus:bg-purple-700 focus:outline-none" placeholder="أخبرنا المزيد عن مشروعك واحتياجاته"></textarea>
+                        </div>
+                        <button type="submit" class="w-full px-6 py-3 bg-yellow-500 text-purple-900 font-bold rounded-lg hover:bg-yellow-600 focus:bg-yellow-600 focus:ring-2 focus:ring-yellow-400">
+                            إرسال الطلب
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="lg:w-1/2">
+                    <div class="bg-purple-800 rounded-xl p-8 h-full">
+                        <h3 class="text-2xl font-bold mb-6">تواصل معنا</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="bg-purple-700 p-3 rounded-lg mr-4">
+                                    <i class="fas fa-phone-alt text-yellow-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-medium">الهاتف</h4>
+                                    <a href="tel:+966123456789" class="text-gray-300 hover:text-white focus:text-white">+966 12 345 6789</a>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-purple-700 p-3 rounded-lg mr-4">
+                                    <i class="fas fa-envelope text-yellow-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-medium">البريد الإلكتروني</h4>
+                                    <a href="mailto:lamsatfan20.design25.com" class="text-gray-300 hover:text-white focus:text-white">info@lamsat-fan.com</a>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-purple-700 p-3 rounded-lg mr-4">
+                                    <i class="fas fa-map-marker-alt text-yellow-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-medium">العنوان</h4>
+                                    <p class="text-gray-300">الرياض، المملكة العربية السعودية</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <h4 class="text-lg font-medium mb-4">تابعونا</h4>
+                            <div class="flex space-x-4 space-x-reverse">
+                                <a href="https://wa.me/966123456789" target="_blank" class="w-12 h-12 bg-purple-700 rounded-full flex items-center justify-center hover:bg-purple-600 focus:bg-purple-600 focus:ring-2 focus:ring-purple-400">
+                                    <i class="fab fa-whatsapp text-2xl text-white"></i>
+                                </a>
+                                <a href="https://instagram.com/lamsatfan" target="_blank" class="w-12 h-12 bg-purple-700 rounded-full flex items-center justify-center hover:bg-purple-600 focus:bg-purple-600 focus:ring-2 focus:ring-purple-400">
+                                    <i class="fab fa-instagram text-2xl text-white"></i>
+                                </a>
+                                <a href="https://twitter.com/lamsatfan" target="_blank" class="w-12 h-12 bg-purple-700 rounded-full flex items-center justify-center hover:bg-purple-600 focus:bg-purple-600 focus:ring-2 focus:ring-purple-400">
+                                    <i class="fab fa-twitter text-2xl text-white"></i>
+                                </a>
+                                <a href="mailto:info@lamsat-fan.com" class="w-12 h-12 bg-purple-700 rounded-full flex items-center justify-center hover:bg-purple-600 focus:bg-purple-600 focus:ring-2 focus:ring-purple-400">
+                                    <i class="fas fa-envelope text-2xl text-white"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-10">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0 flex items-center">
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-3">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/455860b8-0f3f-48bf-8fda-0c52e341919e.png" alt="شعار لمسة فن مصغر - يتكون من حرف اللام مزخرف باللون البنفسجي مع تفاصيل ذهبية" />
+                    </div>
+                    <h2 class="text-xl font-bold text-white">لـمسة <span style="color: #f49f35;">فـن</span></h2>
+                </div>
+                
+                <div class="mb-6 md:mb-0 text-center md:text-right">
+                    <p class="mb-2">جميع الحقوق محفوظة © 2023</p>
+                    <a href="#" class="text-yellow-400 hover:text-yellow-300 focus:text-yellow-300">سياسة الخصوصية</a> | 
+                    <a href="#" class="text-yellow-400 hover:text-yellow-300 focus:text-yellow-300">الشروط والأحكام</a>
+                </div>
+                
+                <div class="flex space-x-4 space-x-reverse">
+                    <a href="#home" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-gray-700 focus:bg-gray-700 focus:ring-2 focus:ring-gray-600">
+                        <i class="fas fa-arrow-up"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuButton.addEventListener('click', function(e) {
+                e.stopPropagation();
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!mobileMenu.contains(e.target) && e.target !== mobileMenuButton) {
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+            
+            // Show more services
+            const showMoreServicesBtn = document.getElementById('show-more-services');
+            const moreServices = document.getElementById('more-services');
+            
+            showMoreServicesBtn.addEventListener('click', function() {
+                moreServices.classList.toggle('hidden');
+                if (moreServices.classList.contains('hidden')) {
+                    showMoreServicesBtn.textContent = 'عرض المزيد من الخدمات';
+                } else {
+                    showMoreServicesBtn.textContent = 'عرض خدمات أقل';
+                }
+            });
+            
+            // Show more portfolio items
+            const showMorePortfolioBtn = document.getElementById('show-more-portfolio');
+            const hideMorePortfolioBtn = document.getElementById('hide-more-portfolio');
+            const additionalPortfolioItems = document.getElementById('additional-portfolio-items');
+            
+            showMorePortfolioBtn.addEventListener('click', function() {
+                additionalPortfolioItems.classList.remove('hidden');
+                showMorePortfolioBtn.classList.add('hidden');
+                hideMorePortfolioBtn.classList.remove('hidden');
+            });
+            
+            hideMorePortfolioBtn.addEventListener('click', function() {
+                additionalPortfolioItems.classList.add('hidden');
+                showMorePortfolioBtn.classList.remove('hidden');
+                hideMorePortfolioBtn.classList.add('hidden');
+            });
+            
+            // EmailJS Integration
+            // قم بتهيئة EmailJS باستخدام Public Key الخاص بك
+            // يمكنك العثور عليه في حسابك على EmailJS ضمن Account -> API Keys
+            emailjs.init("pKG9Xj0xFlGbePJko"); // <--- استبدل هذا بـ Public Key الخاص بك
+
+            const contactForm = document.getElementById('contact-form');
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Service ID و Template ID من حسابك على EmailJS
+                // يمكنك العثور عليهما ضمن Email Services و Email Templates
+                const serviceID = "service_ierpy7n"; // <--- استبدل هذا بـ Service ID الخاص بك
+                const templateID = "template_e867box"; // <--- استبدل هذا بـ Template ID الخاص بك
+
+                // إرسال النموذج باستخدام EmailJS
+                emailjs.sendForm(serviceID, templateID, this)
+                    .then(() => {
+                        alert('تم استلام طلبك بنجاح! سنتواصل معك قريباً على بريدك الإلكتروني.');
+                        contactForm.reset(); // إعادة تعيين النموذج بعد الإرسال الناجح
+                    }, (err) => {
+                        alert('فشل إرسال الطلب. يرجى المحاولة مرة أخرى أو التواصل معنا مباشرة. ' + JSON.stringify(err));
+                    });
+            });
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                        
+                        // Close mobile menu if open
+                        mobileMenu.classList.add('hidden');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
